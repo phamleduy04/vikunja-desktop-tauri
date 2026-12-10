@@ -1,0 +1,21 @@
+{
+  "name": "vikunja-desktop",
+  "version": "2.8.0",
+  "private": true,
+  "description": "Vikunja's frontend as a standalone desktop application.",
+  "license": "AGPL-3.0-or-later",
+  "homepage": "https://vikunja.io",
+  "packageManager": "pnpm@12.26.0",
+  "type": "module",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "frontend:fetch": "node scripts/fetch-frontend.mjs",
+    "frontend:install": "pnpm --dir .vikunja/frontend install --frozen-lockfile",
+    "frontend:prepare": "node scripts/prepare-frontend.mjs"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.0"
+  }
+}

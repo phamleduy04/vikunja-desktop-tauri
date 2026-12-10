@@ -1,0 +1,43 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Vikunja Desktop",
+  "version": "2.8.0",
+  "identifier": "io.vikunja.desktop",
+  "build": {
+    "beforeDevCommand": {
+      "script": "node scripts/prepare-frontend.mjs",
+      "wait": true
+    },
+    "beforeBuildCommand": "node scripts/prepare-frontend.mjs"
+  },
+  "app": {
+    "macOSPrivateApi": true,
+    "windows": [],
+    "security": {
+      "csp": "default-src 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["app", "dmg", "nsis", "msi", "deb", "rpm", "appimage"],
+    "category": "Productivity",
+    "shortDescription": "The to-do app to organize your life.",
+    "publisher": "Vikunja",
+    "homepage": "https://vikunja.io",
+    "license": "AGPL-3.0-or-later",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  },
+  "plugins": {
+    "deep-link": {
+      "desktop": {
+        "schemes": ["vikunja-desktop"]
+      }
+    }
+  }
+}

@@ -3,8 +3,7 @@ name: Dependency Checks
 on:
   pull_request:
     paths:
-      - frontend/pnpm-lock.yaml
-      - desktop/pnpm-lock.yaml
+      - pnpm-lock.yaml
 
 permissions:
   contents: read
@@ -13,32 +12,24 @@ permissions:
 jobs:
   diff_dependencies:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        directory: [frontend, desktop]
     steps:
       - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Create Diff
-        uses: e18e/action-dependency-diff@9a7f09f5f2993256322e0db17ee4c8d9339dab77 # v1.7.1
+        uses: e18e/action-dependency-diff@v1
         with:
-          working-directory: ${{ matrix.directory }}
           duplicate-threshold: 9999
 
   check-provenance:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        directory: [frontend, desktop]
     steps:
       - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Check provenance downgrades
-        uses: danielroe/provenance-action@c47c9d7d9b0b6b4d3633747be3e396a54e1fdbb8 # main
+        uses: danielroe/provenance-action@v0.2.0
         with:
-          workspace-path: ${{ matrix.directory }}
           fail-on-provenance-change: true

@@ -1,0 +1,32 @@
+# Dependabot version updates. Options:
+# https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+#
+# Tauri moves the npm packages (@tauri-apps/*) and the crates (tauri*) in lockstep. Each ecosystem groups its
+# Tauri dependencies into one pull request; merge the npm and cargo groups together when both are open.
+# The frontend is fetched from upstream Vikunja releases, so its dependencies are not managed here.
+version: 2
+updates:
+  # Root package.json: the Tauri CLI.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      tauri:
+        patterns: ["@tauri-apps/*"]
+
+  - package-ecosystem: cargo
+    directory: /src-tauri
+    schedule:
+      interval: weekly
+    groups:
+      tauri:
+        patterns: ["tauri", "tauri-*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns: ["*"]

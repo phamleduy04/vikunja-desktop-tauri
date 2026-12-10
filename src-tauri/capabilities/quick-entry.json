@@ -1,0 +1,14 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "quick-entry",
+  "description": "Quick entry bridge for the quick add window, served from the loopback server.",
+  "windows": ["quick-entry"],
+  "remote": {
+    "urls": ["http://127.0.0.1:*"]
+  },
+  "permissions": [
+    "allow-quick-entry-close",
+    "allow-quick-entry-resize",
+    "allow-quick-entry-show-main-window"
+  ]
+}

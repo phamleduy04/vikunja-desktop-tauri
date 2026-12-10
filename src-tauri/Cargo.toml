@@ -1,0 +1,40 @@
+[package]
+name = "vikunja-desktop"
+version = "2.8.0"
+description = "Vikunja's frontend as a standalone desktop application."
+authors = ["Vikunja Team <maintainers@vikunja.io>"]
+license = "AGPL-3.0-or-later"
+repository = "https://code.vikunja.io/vikunja"
+edition = "2024"
+rust-version = "1.94"
+publish = false
+
+[lib]
+name = "vikunja_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.8.0", features = [] }
+
+[dependencies]
+tauri = { version = "2.13.0", features = ["tray-icon", "macos-private-api"] }
+tauri-plugin-deep-link = "2.6.3"
+tauri-plugin-global-shortcut = "2.4.1"
+tauri-plugin-opener = "2.7.3"
+tauri-plugin-single-instance = { version = "2.5.5", features = ["deep-link"] }
+base64 = "0.23.1"
+getrandom = "0.4.4"
+mime_guess = "2.0.5"
+percent-encoding = "2.3.2"
+reqwest = { version = "0.13.5", features = ["json"] }
+rust-embed = "8.14.0"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+sha2 = "0.11.3"
+tiny_http = "0.12.0"
+url = "2.5.9"
+
+[profile.release]
+codegen-units = 1
+lto = true
+strip = true

@@ -1,0 +1,15 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "Desktop bridge for the main window, served from the loopback server.",
+  "windows": ["main"],
+  "remote": {
+    "urls": ["http://127.0.0.1:*"]
+  },
+  "permissions": [
+    "allow-start-oauth-login",
+    "allow-refresh-token",
+    "allow-update-quick-entry-shortcut",
+    "allow-zoom"
+  ]
+}
