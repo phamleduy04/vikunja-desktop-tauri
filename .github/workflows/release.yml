@@ -135,8 +135,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       # nsis builds the installer; lld and llvm give lld-link and llvm-rc; clang compiles C dependencies.
+      # The Tauri CLI on a Linux host looks for an appindicator library when the tray is enabled, even for Windows targets.
       - if: matrix.os == 'windows'
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends nsis lld llvm clang
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends nsis lld llvm clang libayatana-appindicator3-1
       # webkit2gtk 4.1 and friends for Tauri 2; xdg-utils and file for the AppImage bundler.
       - if: matrix.os == 'linux'
         run: |
