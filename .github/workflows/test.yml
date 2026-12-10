@@ -52,7 +52,7 @@ jobs:
           PUPPETEER_SKIP_DOWNLOAD: true
           CYPRESS_INSTALL_BINARY: 0
       - name: Script tests
-        run: node --test scripts/
+        run: node --test 'scripts/*.test.ts'
       # beforeBuildCommand builds the fetched frontend, which the crate embeds; clippy then compiles against it.
       - name: Build
         run: pnpm tauri build --debug --no-bundle
